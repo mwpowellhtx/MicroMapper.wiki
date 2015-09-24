@@ -1,38 +1,55 @@
-AutoMapper can map to destination constructors based on source members:
+MicroMapper can map to destination constructors based on source members:
 
-```c#
-public class Source {
+```C#
+public class Source
+{
     public int Value { get; set; }
 }
-public class SourceDto {
-    public SourceDto(int value) {
+
+public class SourceDto
+{
+    public SourceDto(int value)
+    {
         _value = value;
     }
+
     private int _value;
-    public int Value {
+
+    public int Value
+    {
         get { return _value; }
     }
 }
-Mapper.CreateMap<Source, SourceDto>();
+
+mapper.CreateMap<Source, SourceDto>();
 ```
 
 If the destination constructor parameter names don't match, you can modify them at config time:
 
-
-```c#
-public class Source {
+```C#
+public class Source
+{
     public int Value { get; set; }
 }
-public class SourceDto {
-    public SourceDto(int valueParamSomeOtherName) {
+
+public class SourceDto
+{
+
+    public SourceDto(int valueParamSomeOtherName)
+    {
         _value = valueParamSomeOtherName;
     }
+
     private int _value;
-    public int Value {
+
+    public int Value
+    {
         get { return _value; }
     }
 }
-Mapper.CreateMap<Source, SourceDto>()
+
+mapper.CreateMap<Source, SourceDto>()
     .ForCtorParam("valueParamSomeOtherName", opt => opt.MapFrom(src => src.Value));
 ```
+
 This works for both LINQ projections and in-memory mapping.
